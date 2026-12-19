@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Lin Khant Min Maung — Portfolio 
 
 # Hi there, I'm Lin Khant Min Maung 👋
