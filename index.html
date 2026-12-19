@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lin Khant Min Maung | Software Engineer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-alt: #f6f7f9;
+            --text: #14181f;
+            --text-secondary: #5b6472;
+            --border: #e4e7eb;
+            --accent: #2452d9;
+            --accent-strong: #173b99;
+            --shadow: rgba(20, 24, 31, 0.08);
+        }
+
+        body.dark {
+            --bg: #0b0e14;
+            --bg-alt: #12151c;
+            --text: #edeff2;
+            --text-secondary: #98a2b3;
+            --border: #232833;
+            --accent: #6d93ff;
+            --accent-strong: #9bb6ff;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 300;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* ---------- Nav ---------- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 22px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: color-mix(in srgb, var(--bg) 92%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-left,
+        .nav-center,
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-center {
+            display: none;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 34px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            width: 44px;
+            height: 24px;
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            transition: 0.25s;
+        }
+
+        body.dark .theme-toggle::after {
+            transform: translateX(20px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            margin-left: 10px;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 1.5px;
+            background: var(--text);
+            transition: all 0.25s;
+        }
+
+        /* ---------- Hero (grid) ---------- */
+        #hero {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 60px 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 26px;
+        }
+
+        #hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 4.6vw, 56px);
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        #hero .hero-desc {
+            max-width: 520px;
+            font-size: 16.5px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12.5px;
+            padding: 12px 20px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            padding: 90px 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 54px;
+        }
+
+        .section-num {
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        /* ---------- About (grid) ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 60px;
+        }
+
+        .about-grid p {
+            font-size: 16.5px;
+            color: var(--text-secondary);
+        }
+
+        .about-grid p + p {
+            margin-top: 20px;
+        }
+
+        .info-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px;
+            height: fit-content;
+        }
+
+        .info-card div + div {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .info-card div {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+        }
+
+        .info-card strong {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        /* ---------- Timeline (Education / Experience) ---------- */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 130px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 110px 40px 1fr;
+            gap: 0;
+            margin-bottom: 48px;
+        }
+
+        .timeline-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-period {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding-top: 3px;
+        }
+
+        .timeline-dot-col {
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 1px var(--border);
+            margin-top: 4px;
+        }
+
+        .timeline-content {
+            padding-left: 8px;
+        }
+
+        .timeline-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-company {
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            margin-bottom: 16px;
+        }
+
+        .timeline-content p,
+        .timeline-content li {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .timeline-content ul {
+            margin: 16px 0;
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        .timeline-content .highlight {
+            margin-top: 18px;
+            font-size: 14px;
+            padding: 14px 16px;
+            background: var(--bg-alt);
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        .timeline-content .highlight strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 700px) {
+            .timeline::before {
+                left: 14px;
+            }
+
+            .timeline-row {
+                grid-template-columns: 24px 1fr;
+            }
+
+            .timeline-period {
+                grid-column: 1 / -1;
+                padding-top: 0;
+                margin-bottom: 8px;
+            }
+
+            .timeline-dot-col {
+                justify-content: flex-start;
+                padding-left: 5px;
+            }
+        }
+
+        /* ---------- Projects (card grid) ---------- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .project-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12.5px;
+            color: var(--accent);
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            font-weight: 600;
+            margin: 6px 0 8px;
+        }
+
+        .project-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .project-card.wide {
+            grid-column: 1 / -1;
+        }
+
+        .project-card p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+        }
+
+        .project-card ul {
+            margin: 14px 0;
+            padding-left: 18px;
+            line-height: 1.65;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 18px;
+        }
+
+        .tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        .project-links {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-links a {
+            font-size: 12.5px;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+        }
+
+        .project-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Skills (card grid) ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .skill-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .skill-card h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .skill-item {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        .skill-icons i {
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        .soft-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Contact (grid) ---------- */
+        #contact {
+            background: var(--bg-alt);
+            padding: 110px 60px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-big {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 4.6vw, 50px);
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 16px;
+        }
+
+        .contact-links a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+        }
+
+        .contact-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        footer {
+            padding: 26px 60px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+
+            nav,
+            section,
+            #contact,
+            footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .nav-left {
+                display: none;
+            }
+
+            .nav-center {
+                display: block;
+                flex: 1;
+                text-align: center;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 64px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 64px);
+                background: var(--bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                gap: 34px;
+                transition: left 0.35s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                font-size: 15px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-side {
+                order: -1;
+            }
+
+            .hero-photo img {
+                max-width: 200px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="#hero" class="nav-logo">Lin Khant Min Maung</a>
+        </div>
+        <div class="nav-center">
+            <a href="#hero" class="nav-logo">Lin Khant Min Maung</a>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="theme-toggle" id="themeToggle" title="Toggle theme"></div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span class="hero-eyebrow mono">Available for Internship / Part-time / Full-time — Anywhere</span>
+                <h1>Lin Khant Min Maung</h1>
+                <p class="hero-desc">
+                    Software Engineer and Computer Science student building scalable applications
+                    with clean, maintainable code — from database design to interface.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="hero-photo">
+                    <img src="./images/me.jpg" alt="Lin Khant Min Maung - Software Engineer" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="section-header">
+            <span class="section-num mono">01</span>
+            <h2>About</h2>
+        </div>
+        <div class="about-grid">
+            <div>
+                <p>
+                    I'm a Computer Science student at Myanmar Institute of Information Technology (GPA 3.13/4.00), from
+                    Mandalay, Myanmar. Since 2024, I've been building real-world applications and teaching programming
+                    to over 270 students from different countries through my online academy, Oscord Code Academy.
+                </p>
+                <p>
+                    I specialize in for designing, developing, testing, maintaining, and documenting software systems, including analyzing user needs, writing efficient code, debugging issues, collaborating with cross‑functional teams, and updating or improving existing applications. I'm currently expanding into NLP and AI to
+                    widen my professional skill set.
+                </p>
+            </div>
+            <div class="info-card">
+                <div><strong>Nationality</strong>Myanmar</div>
+                <div><strong>Hometown</strong>Mandalay, Myanmar</div>
+                <div><strong>Current Residence</strong>Mandalay, Myanmar</div>
+                <div><strong>Focus</strong>Software Engineering</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="section-header">
+            <span class="section-num mono">02</span>
+            <h2>Education</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-row">
+                <div class="timeline-period">May 2022 —<br>Present</div>
+                <div class="timeline-dot-col"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <div class="timeline-title">B.E. in Computer Science and Engineering (Hons)</div>
+                    <div class="timeline-company">Myanmar Institute of Information Technology (MIIT), Myanmar</div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="section-header">
+            <span class="section-num mono">03</span>
+            <h2>Work Experience</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-row">
+                <div class="timeline-period">Oct 2024 —<br>Present</div>
+                <div class="timeline-dot-col"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Primary Instructor</div>
+                    <div class="timeline-company">Oscord Code Academy (oscord.io)</div>
+                    <p>
+                        Leading an online coding academy that has taught over 270 students from various countries,
+                        delivering programming education through one-on-one Zoom classes, group sessions, and
+                        pre-recorded video lectures.
+                    </p>
+                    <ul>
+                        <li>Teach full-stack development end to end</li>
+                        <li>Ensure every student completes a real full-stack project by course end</li>
+                        <li>Design and manage assessments — tests, assignments, projects, final exams</li>
+                        <li>Provide personalized guidance and progress tracking per student</li>
+                    </ul>
+                    <div class="highlight">
+                        <strong>Key achievement:</strong> Designed and implemented a complete educational ecosystem
+                        supporting flexible enrollment, multi-format learning (live Zoom + video lectures), progress
+                        tracking, and assessment management at scale.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-period">Nov 2025 —<br>May 2026</div>
+                <div class="timeline-dot-col"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Software Engineer (Freelance)</div>
+                    <div class="timeline-company">Ociolink Software Solutions Co., Ltd.</div>
+                    <p>
+                        Architect and implement technical solutions, optimize system performance, and translate
+                        business requirements into scalable, maintainable code. Collaborate across teams to ensure
+                        seamless feature delivery while upholding standards for security, stability, and user experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-num mono">04</span>
+            <h2>Recent Projects</h2>
+        </div>
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="project-num mono">01</div>
+                <div class="project-title">Oscord.io</div>
+                <div class="project-role">Learning Management System · Frontend Developer</div>
+                <p>
+                    Complete online education platform used by 270+ students across multiple countries — flexible
+                    enrollment, video-based learning, live Zoom classes, and a full admin dashboard.
+                </p>
+                <ul>
+                    <li>Flexible enrollment — join anytime, multiple courses</li>
+                    <li>Video streaming with secure access control</li>
+                    <li>Live Zoom class integration</li>
+                    <li>Admin dashboard for courses, students, reviews</li>
+                </ul>
+                <div class="tag-row">
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://www.oscord.io" target="_blank">Live Site ↗</a>
+                    <a href="https://github.com/MinSittPaingOo-Oscord/oscord.io-old-version" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-num mono">02</div>
+                <div class="project-title">Hyde Couture</div>
+                <div class="project-role">E-Commerce Platform · Fullstack Developer</div>
+                <p>
+                    E-commerce site for a local fashion brand supporting real customer orders, variant-based
+                    inventory, and admin operations.
+                </p>
+                <ul>
+                    <li>Role-based auth — Admin &amp; Customer</li>
+                    <li>Product catalog with variants and images</li>
+                    <li>Cart, order tracking, status management</li>
+                    <li>Bank transfer payment with slip upload</li>
+                </ul>
+                <div class="tag-row">
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://hyde-couture.com" target="_blank">Live Site ↗</a>
+                    <a href="https://github.com/LinKhantAkaAisai/Hyde-Couture_Ecommerce" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-num mono">03</div>
+                <div class="project-title">CozyGift</div>
+                <div class="project-role">E-Commerce Platform · Frontend Developer</div>
+                <p>
+                    Gift-shop e-commerce site with browsing, search, filtering, multilingual support, and flower
+                    suggestion content.
+                </p>
+                <ul>
+                    <li>Homepage design that adapts by month</li>
+                    <li>Filtering by category, price, color</li>
+                    <li>Multilingual (Myanmar ↔ English)</li>
+                    <li>Admin dashboard for orders &amp; products</li>
+                </ul>
+                <div class="tag-row">
+                    <span class="tag">Django</span>
+                    <span class="tag">SQLite3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/LinKhantAkaAisai/Online-Gift-Shop-Ecommerce" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-num mono">04</div>
+                <div class="project-title">FindME</div>
+                <div class="project-role">Location Discovery Platform · Frontend &amp; Backend</div>
+                <p>
+                    Mobile app for discovering local spots — cafes, salons, cosmetic shops — with the specific
+                    details people care about, not just an address.
+                </p>
+                <ul>
+                    <li>Role-based auth — Moderator, Owner, Customer</li>
+                    <li>Map-based shop discovery</li>
+                    <li>Posts, reactions, bookmarking</li>
+                    <li>Owner &amp; moderator dashboards</li>
+                </ul>
+                <div class="tag-row">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">React Native</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/LinKhantAkaAisai/FindME-Location_Based_Discovery_Platform"
+                        target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+
+            <div class="project-card wide">
+                <div class="project-num mono">05</div>
+                <div class="project-title">Shwe Myanmar (ရွှေမြန်မာ)</div>
+                <div class="project-role">Burmese NLP Platform · Segmentation Model &amp; Tokenization</div>
+                <p>
+                    Trained NLP models for Burmese, a low-resource language where spaces don't mark word boundaries,
+                    connected to a web GUI where anyone can type Burmese text, test the models live, and learn how
+                    word segmentation and POS tagging work.
+                </p>
+                <ul>
+                    <li>Trained a Transformer model for word segmentation and fine-tuned mBERT for 15-class POS tagging</li>
+                    <li>Web GUI for testing the models and learning from the results</li>
+                    <li>Color-coded tags with live character, syllable, word and tag counts</li>
+                    <li>FastAPI backend serving the models to a React + TypeScript frontend</li>
+                </ul>
+                <div class="tag-row">
+                    <span class="tag">Python</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Hugging Face</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Dorothyyoon/shwemyanmar" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="section-header">
+            <span class="section-num mono">05</span>
+            <h2>Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Languages</h3>
+                <div class="skill-item">Java <span class="skill-icons"><i class="devicon-java-plain"></i></span></div>
+                <div class="skill-item">Python <span class="skill-icons"><i class="devicon-python-plain"></i></span></div>
+                <div class="skill-item">PHP <span class="skill-icons"><i class="devicon-php-plain"></i></span></div>
+                <div class="skill-item">JavaScript <span class="skill-icons"><i class="devicon-javascript-plain"></i></span></div>
+                <div class="skill-item">HTML5 <span class="skill-icons"><i class="devicon-html5-plain"></i></span></div>
+                <div class="skill-item">CSS3 <span class="skill-icons"><i class="devicon-css3-plain"></i></span></div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Frameworks &amp; Databases</h3>
+                <div class="skill-item">Express.js <span class="skill-icons"><i class="devicon-express-original"></i></span></div>
+                <div class="skill-item">React.js <span class="skill-icons"><i class="devicon-react-original"></i></span></div>
+                <div class="skill-item">React Native <span class="skill-icons"><i class="devicon-react-original"></i></span></div>
+                <div class="skill-item">Node.js <span class="skill-icons"><i class="devicon-nodejs-plain"></i></span></div>
+                <div class="skill-item">MySQL <span class="skill-icons"><i class="devicon-mysql-plain"></i></span></div>
+                <div class="skill-item">PostgreSQL <span class="skill-icons"><i class="devicon-postgresql-plain"></i></span></div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Working Style</h3>
+                <div class="soft-skills">
+                    <span class="tag">Calm, focused problem solving</span>
+                    <span class="tag">Vibe coding with AI tools</span>
+                    <span class="tag">Project ownership</span>
+                    <span class="tag">Business strategy &amp; comms</span>
+                    <span class="tag">Curriculum design &amp; teaching</span>
+                    <span class="tag">Quick learning &amp; adaptability</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact-grid">
+            <div class="contact-big">Let's work together.</div>
+            <div class="contact-links">
+                <a href="mailto:linkhantminmaung109@gmail.com">Email <span class="mono">↗</span></a>
+                <a href="https://t.me/aisai_03" target="_blank">Telegram — @aisai_03 <span class="mono">↗</span></a>
+                <a href="https://www.linkedin.com/in/lin-khant-aka-aisai/" target="_blank">LinkedIn <span class="mono">↗</span></a>
+                <a href="https://github.com/LinKhantAkaAisai" target="_blank">GitHub <span class="mono">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>© 2026 Lin Khant Min Maung</div>
+        <div>Mandalay, Myanmar</div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        toggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark');
+        }
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
