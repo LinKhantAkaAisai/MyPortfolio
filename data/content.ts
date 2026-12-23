@@ -56,7 +56,7 @@ export const experience = [
   },
   {
     period: "Nov 2025 — May 2026",
-    title: "Software Engineer (Freelance)",
+    title: "Junior Developer (Freelance)",
     org: "Ociolink Software Solutions Co., Ltd.",
     summary:
       "Architect and implement technical solutions, optimize system performance, and translate business requirements into scalable, maintainable code. Collaborate across teams to ensure seamless feature delivery while upholding standards for security, stability, and user experience.",
