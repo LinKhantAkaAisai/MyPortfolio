@@ -1,30 +1,6 @@
-<<<<<<< HEAD
-# Lin Khant Min Maung — Portfolio (Next.js)
 
-Next.js 15 (App Router) + TypeScript. No UI libraries; plain CSS.
+# Lin Khant Min Maung — Portfolio 
 
-## Run
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build && npm start
-```
-
-## Before you deploy
-
-1. Put your photo at `public/images/me.jpg` (a placeholder is included).
-2. Set your real domain in `data/content.ts` (`site.url`) so share previews work.
-
-## Editing content
-
-All text, projects, skills and links live in `data/content.ts`.
-Add a project by adding an object to the `projects` array.
-
-## Deploy
-
-Push to GitHub and import into Vercel (zero config), or run `npm run build`.
-=======
 # Hi there, I'm Lin Khant Min Maung 👋
 
 I am a passionate **Full-Stack Developer**, **Cross-Platform Developer**, and **Computer Science student** dedicated to building scalable applications with clean, maintainable code. I enjoy taking complete ownership of projects—from initial planning and backend database architecture to polished frontend delivery. 
@@ -39,8 +15,8 @@ Currently, I am expanding my technical boundaries into **AI fields** to widen my
 
 *   🎓 **Education:** Pursuing a B.E. in Computer Science and Engineering (Hons) at the **Myanmar Institute of Information Technology (MIIT)** (Expected Graduation: Feb 2027). Current GPA: `3.13 / 4.00`.
 *   👨‍🏫 **Teaching:** Primary Instructor at **Oscord Code Academy**, where I have taught full-stack programming to over **270+ students**.
-*   💼 **Industry Experience:** Remote Junior Software Developer & Engineer at **Ociolink Software Solutions Co., Ltd.**.
-*   📍 **Location:** Mandalay, Myanmar.
+*   💼 **Industry Experience:** Remote Junior Software Developer & Engineer at **Ociolink Software Solutions Co., Ltd.(Nov 2025 – May 2026) and  Quality Analyst Cum Developer (Intern) — Hana Microfinance Limited (Dec 2026 – Present) **.
+*   📍 **Location:** Yangon, Myanmar.
 
 ---
 
@@ -86,7 +62,7 @@ Currently, I am expanding my technical boundaries into **AI fields** to widen my
 
 ---
 
-### 🤝 Let's Connect
+###
 
 If you want to collaborate on a project, talk code, or discuss open opportunities, feel free to reach out!
 
